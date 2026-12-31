@@ -1,0 +1,21 @@
+Windows, в PowerShell от имени администратора (app.exe — имя файла программы):
+
+New-NetQosPolicy -Name "firc-1" -AppPathNameMatchCondition "iRacingUI.exe" -DSCPAction 1 -NetworkProfile All
+
+New-NetQosPolicy -Name "firc-2" -AppPathNameMatchCondition "iRacingLauncher64.exe" -DSCPAction 2 -NetworkProfile All
+
+New-NetQosPolicy -Name "firc-3" -AppPathNameMatchCondition "iRacingSim64DX11.exe" -DSCPAction 3 -NetworkProfile All
+
+New-NetQosPolicy -Name "firc-4" -AppPathNameMatchCondition "Le Mans Ultimate.exe" -DSCPAction 4 -NetworkProfile All
+
+
+
+  На домашнем компьютере нужны ещё одна команда и перезагрузка:
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\QoS" /v "Do not use NLA" /t REG_SZ /d 1 /f
+
+Linux и macOS: торрент-клиент может ставить метку сам, в его настройках (ToS) укажите 4 — это метка, умноженная на 4.
+
+Уже открытые соединения идут как раньше: перезапустите программу.
+
+Wi-Fi может переписать метку: если не работает, проверьте по кабелю.
